@@ -1,0 +1,14 @@
+<%- include('../partials/header', { title: 'Novo Aluno' }) %>
+<h1>Novo Aluno</h1>
+<form method="post" action="/students">
+  <div class="mb-3"><label>Nome</label><input class="form-control" name="name" required></div>
+  <div class="mb-3"><label>E-mail</label><input class="form-control" name="email" type="email"></div>
+  <div class="mb-3"><label>Curso</label>
+    <select name="course_id" class="form-select">
+      <option value="">-- nenhum --</option>
+      <% courses.forEach(c => { %><option value="<%= c.id %>"><%= c.name %></option><% }) %>
+    </select>
+  </div>
+  <button class="btn btn-primary">Salvar</button>
+</form>
+<%- include('../partials/footer') %>
